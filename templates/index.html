@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+```
+<title>AI Resume Analyzer</title>
+
+<link rel="stylesheet" href="static/css/style.css">
+```
+
+</head>
+
+<body>
+
+```
+<!-- Navbar -->
+<nav class="navbar">
+    <div class="logo">
+        <span>AI</span> Resume Analyzer
+    </div>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#analyzer">Analyzer</a>
+    </div>
+</nav>
+
+
+<!-- Hero Section -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="badge">
+            AI-Powered Resume Analysis
+        </div>
+
+        <h1>
+            Analyze Your Resume
+            <span>Smarter</span>
+        </h1>
+
+        <p>
+            Upload your resume and compare it with a job description.
+            Get an ATS score, matched skills, missing skills,
+            and personalized recommendations.
+        </p>
+
+        <a href="#analyzer" class="hero-btn">
+            Analyze My Resume
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- Features -->
+<section class="features" id="features">
+
+    <div class="section-title">
+        <h2>Powerful Resume Analysis</h2>
+        <p>
+            Understand how well your resume matches the job you want.
+        </p>
+    </div>
+
+    <div class="feature-container">
+
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>Resume Parsing</h3>
+            <p>
+                Extract important information from your resume
+                automatically.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🎯</div>
+            <h3>ATS Score</h3>
+            <p>
+                Analyze your resume and calculate an ATS-style
+                compatibility score.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Skill Matching</h3>
+            <p>
+                Find matching and missing skills based on
+                the job description.
+            </p>
+        </div>
+
+        <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>Smart Suggestions</h3>
+            <p>
+                Get useful recommendations to improve your resume.
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Analyzer Section -->
+<section class="analyzer-section" id="analyzer">
+
+    <div class="section-title">
+        <h2>Analyze Your Resume</h2>
+        <p>
+            Upload your resume and provide the job description.
+        </p>
+    </div>
+
+
+    <div class="analyzer-container">
+
+        <!-- Resume Upload -->
+       <!-- Resume Upload -->
+<div class="upload-box">
+
+    <h3>Upload Resume</h3>
+
+    <p class="upload-info">
+        Supported formats: PDF, DOCX
+    </p>
+
+    <div class="drop-area" id="dropArea">
+
+        <div class="upload-icon">📄</div>
+
+        <h4>Drag & Drop your resume here</h4>
+
+        <p>or</p>
+
+        <label for="resumeFile" class="browse-btn">
+            Browse File
+        </label>
+
+        <input
+            type="file"
+            id="resumeFile"
+            name="resume"
+            accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            hidden
+        >
+
+        <p id="fileName" class="file-name">
+            No file selected
+        </p>
+
+    </div>
+
+</div>
+
+
+        <!-- Job Description -->
+        <div class="job-box">
+
+            <h3>Job Description</h3>
+
+            <p class="upload-info">
+                Paste the job description you want to apply for.
+            </p>
+
+            <textarea
+                id="jobDescription"
+                name="job_description"
+                placeholder="Paste the job description here...
+```
+
+Example:
+
+We are looking for a Python Developer with experience in Flask, SQL, Machine Learning, Git and AWS."
+></textarea>
+
+```
+            <div class="character-count">
+                <span id="charCount">0</span> characters
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Analyze Button -->
+    <div class="analyze-wrapper">
+
+        <button id="analyzeBtn" class="analyze-btn">
+
+            <span id="btnText">
+                Analyze Resume
+            </span>
+
+            <span id="loader" class="loader hidden"></span>
+
+        </button>
+
+        <p id="errorMessage" class="error-message"></p>
+
+    </div>
+
+
+    <!-- Results -->
+    <div id="results" class="results hidden">
+
+        <div class="results-header">
+
+            <h2>Resume Analysis Results</h2>
+
+            <p>
+                Here is your resume compatibility report.
+            </p>
+
+        </div>
+
+
+        <!-- Score -->
+        <div class="score-card">
+
+            <div class="score-circle">
+
+                <div class="score-value">
+                    <span id="score">0</span>%
+                </div>
+
+                <div class="score-label">
+                    ATS Score
+                </div>
+
+            </div>
+
+            <div class="score-description">
+
+                <h3>Your Resume Score</h3>
+
+                <p id="scoreMessage">
+                    Your resume has been analyzed successfully.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <!-- Skills -->
+        <div class="result-grid">
+
+            <!-- Matched Skills -->
+            <div class="result-card">
+
+                <h3>
+                    ✅ Matched Skills
+                </h3>
+
+                <div id="matchedSkills"
+                     class="skills-container">
+
+                </div>
+
+            </div>
+
+
+            <!-- Missing Skills -->
+            <div class="result-card">
+
+                <h3>
+                    ❌ Missing Skills
+                </h3>
+
+                <div id="missingSkills"
+                     class="skills-container">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Recommendations -->
+        <div class="recommendation-card">
+
+            <h3>
+                💡 Recommendations
+            </h3>
+
+            <ul id="recommendations">
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer>
+
+    <p>
+        © 2026 AI Resume Analyzer. Built with Python & Flask.
+    </p>
+
+</footer>
+
+
+<script
+    src="static/js/script.js">
+</script>
+
+```
+
+</body>
+</html>
